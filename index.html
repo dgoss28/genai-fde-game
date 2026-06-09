@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#1d3557" />
+  <meta name="description" content="Active-recall drills for the GenAI Forward Deployed Engineer interview: LLMs, prompting, RAG, agents, training/serving, eval & safety, plus Python and DSA patterns. MCQ for facts, say-it-aloud recall for concepts." />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-title" content="FDE Drills" />
+  <title>GenAI FDE Drills</title>
+  <link rel="icon" href="favicon.svg" type="image/svg+xml" />
+  <link rel="apple-touch-icon" href="favicon.svg" />
+  <link rel="manifest" href="site.webmanifest" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="app-header">
+    <h1>GenAI FDE Drills</h1>
+    <p class="subtitle">Active recall · say it out loud</p>
+  </header>
+
+  <div class="stats-bar" id="statsBar">
+    <div class="stat">
+      <span class="stat-num" id="scoreNum">0</span>
+      <span class="stat-label">got it</span>
+    </div>
+    <div class="stat">
+      <span class="stat-num" id="accuracyNum">—</span>
+      <span class="stat-label">accuracy</span>
+    </div>
+    <div class="stat">
+      <span class="stat-num" id="streakNum">0</span>
+      <span class="stat-label">streak 🔥</span>
+    </div>
+    <div class="stat">
+      <span class="stat-num" id="progressNum">0/0</span>
+      <span class="stat-label">done</span>
+    </div>
+  </div>
+
+  <div class="filters" id="domainFilters">
+    <button class="filter-btn is-active" data-domain="all">All</button>
+    <button class="filter-btn" data-domain="genai">GenAI</button>
+    <button class="filter-btn" data-domain="coding">Coding</button>
+  </div>
+
+  <div class="chips" id="topicFilters"><!-- topic chips injected here --></div>
+
+  <main class="card" id="card">
+    <!-- Quiz screen -->
+    <section id="quizView">
+      <div class="card-top">
+        <span class="verb-chip" id="topicChip">topic</span>
+        <span class="mode-chip" id="modeChip">choose</span>
+      </div>
+
+      <p class="prompt" id="prompt"></p>
+
+      <div class="answer-area" id="answerArea"><!-- choices or reveal injected here --></div>
+
+      <div class="feedback" id="feedback" hidden>
+        <p class="feedback-headline" id="feedbackHeadline"></p>
+        <p class="explanation" id="explanation"></p>
+      </div>
+
+      <div class="actions" id="actions" hidden>
+        <button class="btn btn-primary" id="nextBtn">Next →</button>
+      </div>
+    </section>
+
+    <!-- Summary screen -->
+    <section id="summaryView" hidden>
+      <h2 class="summary-title">Deck complete 🎉</h2>
+      <p class="summary-line" id="summaryScore"></p>
+      <p class="summary-line muted" id="summaryBreakdown"></p>
+      <button class="btn btn-primary" id="restartBtn">Go again</button>
+    </section>
+  </main>
+
+  <footer class="app-footer">
+    <button class="link-btn" id="resetBtn">Reset progress</button>
+  </footer>
+
+  <script src="data/genai_1.js"></script>
+  <script src="data/genai_2.js"></script>
+  <script src="data/coding.js"></script>
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

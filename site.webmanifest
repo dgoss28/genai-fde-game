@@ -1,0 +1,12 @@
+{
+  "name": "GenAI FDE Drills",
+  "short_name": "FDE Drills",
+  "description": "Active-recall drills for the GenAI Forward Deployed Engineer interview.",
+  "start_url": ".",
+  "display": "standalone",
+  "background_color": "#f4f6fb",
+  "theme_color": "#1d3557",
+  "icons": [
+    { "src": "favicon.svg", "sizes": "any", "type": "image/svg+xml" }
+  ]
+}
